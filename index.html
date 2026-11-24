@@ -9,141 +9,107 @@
 <style>
 :root {
   --pink:#FF1D8E; --teal:#00A9B5; --purple:#7C5CBF; --gold:#F4B942; --sky:#4EB3D3;
-  --black:#0a0a0a; --card:#141414; --card2:#1a1a1a; --border:#252525;
-  --text:#f0f0f0; --muted:#777; --dim:#444;
+  --black:#0a0a0a; --card:#141414; --border:#222;
+  --text:#f0f0f0; --muted:#888;
 }
 * { box-sizing:border-box; margin:0; padding:0; }
 body { background:var(--black); color:var(--text); font-family:'DM Sans',sans-serif; min-height:100vh; }
 h1,h2,h3 { font-family:'DM Serif Display',serif; }
-
-/* HEADER */
-.header { padding:28px 28px 20px; border-bottom:1px solid var(--border); display:flex; align-items:baseline; gap:16px; }
-.header h1 { font-size:1.6rem; color:var(--pink); letter-spacing:-0.5px; }
-.header-sub { color:var(--muted); font-size:13px; }
-
-/* WEEK TABS */
-.week-tabs { display:flex; flex-wrap:wrap; gap:6px; padding:14px 28px; border-bottom:1px solid var(--border); }
-.tab { padding:5px 13px; border-radius:20px; border:1px solid var(--border); background:none; color:var(--muted); cursor:pointer; font-family:'DM Sans',sans-serif; font-size:12px; transition:all .15s; white-space:nowrap; }
+.header { padding:32px 24px 16px; border-bottom:1px solid var(--border); }
+.header h1 { font-size:2rem; color:var(--pink); }
+.header p { color:var(--muted); margin-top:4px; }
+.week-tabs { display:flex; flex-wrap:wrap; gap:8px; padding:16px 24px; border-bottom:1px solid var(--border); }
+.tab { padding:6px 14px; border-radius:20px; border:1px solid var(--border); background:none; color:var(--muted); cursor:pointer; font-family:'DM Sans',sans-serif; font-size:13px; transition:all .2s; }
 .tab:hover { border-color:var(--pink); color:var(--text); }
 .tab.active { background:var(--pink); border-color:var(--pink); color:#fff; font-weight:700; }
-
-/* MAIN */
-.main { padding:24px 28px; max-width:1500px; margin:0 auto; }
-.section-label { font-size:10px; color:var(--dim); text-transform:uppercase; letter-spacing:2.5px; margin:28px 0 12px; font-weight:600; font-family:'DM Sans',sans-serif; }
-
-/* KPI GRID */
-.kpi-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px; }
-.kpi { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 18px 16px; display:flex; flex-direction:column; gap:0; }
-.kpi-label { font-size:10px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin-bottom:8px; font-weight:600; }
-.kpi-value { font-size:1.95rem; font-family:'DM Serif Display',serif; line-height:1; }
-.kpi-sub { font-size:11px; color:var(--muted); margin-top:7px; line-height:1.4; }
-.kpi-accent { width:28px; height:3px; border-radius:2px; margin-top:12px; }
-
-/* RATIO GRID */
-.ratio-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px; }
-.ratio-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; }
-.ratio-label { font-size:10px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin-bottom:8px; font-weight:600; }
-.ratio-value { font-size:1.75rem; font-family:'DM Serif Display',serif; line-height:1; }
-.ratio-sub { font-size:11px; color:var(--muted); margin-top:7px; }
-
-/* PROMO GRID */
-.promo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
-.promo-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; text-align:center; }
-.promo-name { font-size:10px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin-bottom:12px; font-weight:600; }
-.promo-val { font-size:1.75rem; font-family:'DM Serif Display',serif; }
-.split-pills { display:flex; gap:8px; justify-content:center; margin-top:4px; }
-.pill { flex:1; border-radius:10px; padding:10px 4px; text-align:center; }
-.pill-label { font-size:8px; text-transform:uppercase; letter-spacing:1px; opacity:.65; margin-bottom:3px; font-weight:700; }
-.pill-val { font-size:1.5rem; font-family:'DM Serif Display',serif; }
-
-/* CHARTS */
-.charts-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:16px; }
-.chart-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
-.chart-title { font-size:12px; color:var(--text); font-weight:600; margin-bottom:4px; letter-spacing:.2px; text-transform:uppercase; }
-.chart-subtitle { font-size:11px; color:var(--muted); margin-bottom:16px; }
-.chart-wrap { position:relative; height:200px; }
+.main { padding:24px; max-width:1400px; margin:0 auto; }
+.section-title { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:2px; margin:28px 0 14px; font-weight:500; }
+.kpi-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:14px; }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; }
+.kpi-label { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin-bottom:6px; }
+.kpi-value { font-size:2rem; font-family:'DM Serif Display',serif; }
+.kpi-sub { font-size:12px; color:var(--muted); margin-top:4px; }
+.ratio-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
+.ratio-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:6px; }
+.ratio-label { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); }
+.ratio-value { font-size:2rem; font-family:'DM Serif Display',serif; }
+.ratio-sub { font-size:12px; color:var(--muted); }
+.promo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; }
+.promo-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; text-align:center; }
+.promo-name { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin-bottom:10px; }
+.promo-val { font-size:2rem; font-family:'DM Serif Display',serif; }
+.split-pills { display:flex; gap:8px; justify-content:center; margin-top:8px; }
+.pill { flex:1; border-radius:8px; padding:8px 4px; text-align:center; }
+.pill-label { font-size:9px; text-transform:uppercase; letter-spacing:1px; opacity:.7; }
+.pill-val { font-size:1.4rem; font-family:'DM Serif Display',serif; }
+.charts-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:20px; }
+.chart-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; }
+.chart-card h3 { font-size:1rem; margin-bottom:4px; color:var(--text); }
+.chart-sub { font-size:11px; color:var(--muted); margin-bottom:14px; }
+.chart-wrap { position:relative; height:220px; }
 </style>
 </head>
 <body>
-
 <div class="header">
   <h1>Abstract Orlando</h1>
-  <span class="header-sub">Weekly Performance Dashboard</span>
+  <p>Weekly Performance Dashboard</p>
 </div>
-
 <div class="week-tabs" id="tabs"></div>
 <div class="main" id="main"></div>
 
 <script>
 var WEEKS = [
-  { label:"Apr 13-19",   stripe:3161.37,  toast:8181.21,  total:11342.58, tips:1507.01, tipPct:18.42, gratuity:510.84,  fh_plus1:null, toast_plus1:null, ft:61,  rg:29, guests:90,  reviews:7,    payroll:6874.74 },
-  { label:"Apr 20-26",   stripe:3566.54,  toast:11323.35, total:14889.89, tips:1562.30, tipPct:13.80, gratuity:505.26,  fh_plus1:null, toast_plus1:null, ft:111, rg:32, guests:143, reviews:21,   payroll:7326.92 },
-  { label:"Apr 30-May3", stripe:3394.62,  toast:8355.00,  total:11749.62, tips:1157.05, tipPct:13.85, gratuity:93.60,   fh_plus1:null, toast_plus1:null, ft:65,  rg:28, guests:93,  reviews:14,   payroll:7465.05 },
-  { label:"May 7-10",    stripe:1457.68,  toast:18096.50, total:19554.18, tips:2164.05, tipPct:11.96, gratuity:278.10,  fh_plus1:null, toast_plus1:null, ft:105, rg:70, guests:175, reviews:15,   payroll:8837.07 },
-  { label:"May 14-17",   stripe:4060.91,  toast:10002.74, total:14063.65, tips:1323.00, tipPct:13.23, gratuity:127.80,  fh_plus1:null, toast_plus1:null, ft:86,  rg:31, guests:117, reviews:17,   payroll:8679.50 },
-  { label:"May 21-24",   stripe:3401.87,  toast:10915.83, total:14317.70, tips:1600.51, tipPct:14.66, gratuity:389.70,  fh_plus1:null, toast_plus1:null, ft:82,  rg:47, guests:129, reviews:41,   payroll:8376.37 },
-  { label:"May 28-31",   stripe:3474.34,  toast:14149.51, total:17623.85, tips:1321.84, tipPct:9.34,  gratuity:826.20,  fh_plus1:null, toast_plus1:null, ft:124, rg:34, guests:158, reviews:29,   payroll:9724.42 },
-  { label:"Jun 4-7",     stripe:4774.04,  toast:14251.93, total:19025.97, tips:1704.64, tipPct:11.96, gratuity:0,       fh_plus1:null, toast_plus1:null, ft:128, rg:40, guests:168, reviews:25,   payroll:8715.45 },
-  { label:"Jun 11-14",   stripe:3948.05,  toast:9376.99,  total:13325.04, tips:1539.33, tipPct:16.42, gratuity:0,       fh_plus1:null, toast_plus1:null, ft:95,  rg:19, guests:114, reviews:24,   payroll:6608.00 },
-  { label:"Jun 18-21",   stripe:4556.74,  toast:18103.45, total:22660.19, tips:2037.49, tipPct:11.25, gratuity:1316.52, fh_plus1:null, toast_plus1:null, ft:154, rg:42, guests:196, reviews:28,   payroll:9667.00 },
-  { label:"Jun 25-28",   stripe:3158.72,  toast:11962.00, total:15120.72, tips:1954.45, tipPct:16.34, gratuity:295.20,  fh_plus1:null, toast_plus1:null, ft:116, rg:35, guests:151, reviews:27,   payroll:8487.31 },
-  { label:"Jul 2-5",     stripe:4958.13,  toast:13282.96, total:18241.09, tips:1046.52, tipPct:7.88,  gratuity:498.60,  fh_plus1:null, toast_plus1:null, ft:125, rg:34, guests:159, reviews:30,   payroll:9071.14 },
-  { label:"Jul 9-12",    stripe:3517.32,  toast:13352.00, total:16869.32, tips:1894.29, tipPct:14.19, gratuity:806.94,  fh_plus1:null, toast_plus1:null, ft:114, rg:54, guests:168, reviews:null, payroll:8061.30 },
-  { label:"Jul 16-19",   stripe:2680.23,  toast:14424.12, total:17104.35, tips:1478.45, tipPct:10.25, gratuity:924.66,  fh_plus1:null, toast_plus1:null, ft:142, rg:20, guests:162, reviews:null, payroll:8818.84 },
-  { label:"Jul 23-26",   stripe:3595.99,  toast:13122.92, total:16718.91, tips:1903.69, tipPct:14.51, gratuity:118.80,  fh_plus1:null, toast_plus1:null, ft:112, rg:41, guests:153, reviews:27,   payroll:8818.06 },
-  { label:"Jul 30-Aug2", stripe:3060.82,  toast:11425.50, total:14486.32, tips:1582.95, tipPct:13.85, gratuity:50.40,   fh_plus1:null, toast_plus1:null, ft:84,  rg:37, guests:121, reviews:25,   payroll:8975.06 },
-  { label:"Aug 6-9",     stripe:3007.00,  toast:13761.82, total:16768.82, tips:1092.24, tipPct:7.94,  gratuity:603.00,  fh_plus1:null, toast_plus1:null, ft:94,  rg:38, guests:132, reviews:23,   payroll:9366.09 },
-  { label:"Aug 13-16",   stripe:2546.00,  toast:9316.00,  total:11862.00, tips:967.20,  tipPct:10.38, gratuity:247.50,  fh_plus1:null, toast_plus1:null, ft:60,  rg:28, guests:88,  reviews:18,   payroll:7348.73 },
-  { label:"Aug 20-23",   stripe:3213.63,  toast:11550.75, total:14764.38, tips:1596.79, tipPct:13.82, gratuity:0,       fh_plus1:null, toast_plus1:null, ft:100, rg:26, guests:126, reviews:36,   payroll:7729.93 },
-  { label:"Aug 27-30",   stripe:3030.90,  toast:10097.99, total:13128.89, tips:908.54,  tipPct:9.00,  gratuity:0,       fh_plus1:null, toast_plus1:null, ft:77,  rg:19, guests:96,  reviews:23,   payroll:6179.67 },
-  { label:"Sep 3-6",     stripe:3875.66,  toast:12014.76, total:15890.42, tips:1611.39, tipPct:13.41, gratuity:113.22,  fh_plus1:null, toast_plus1:null, ft:80,  rg:24, guests:104, reviews:22,   payroll:7326.02 },
-  { label:"Sep 10-13",   stripe:3582.44,  toast:9825.00,  total:13407.44, tips:1012.58, tipPct:10.31, gratuity:389.70,  fh_plus1:null, toast_plus1:null, ft:68,  rg:30, guests:98,  reviews:16,   payroll:7102.06 },
-  { label:"Sep 17-20",   stripe:3625.77,  toast:12312.45, total:15938.22, tips:1616.36, tipPct:13.13, gratuity:473.40,  fh_plus1:null, toast_plus1:null, ft:100, rg:32, guests:132, reviews:12,   payroll:8160.94 },
-  { label:"Sep 24-27",   stripe:2873.72,  toast:10782.50, total:13656.22, tips:1857.98, tipPct:17.23, gratuity:803.88,  fh_plus1:null, toast_plus1:null, ft:80,  rg:25, guests:105, reviews:51,   payroll:6704.41 },
-  { label:"Oct 1-4",     stripe:2704.29,  toast:14010.24, total:16714.53, tips:3443.60, tipPct:24.58, gratuity:416.70,  fh_plus1:6,    toast_plus1:5,    ft:79,  rg:49, guests:128, reviews:35,   payroll:7834.15 },
-  { label:"Oct 8-11",    stripe:4539.73,  toast:13422.97, total:17962.70, tips:3707.70, tipPct:27.62, gratuity:121.50,  fh_plus1:6,    toast_plus1:3,    ft:103, rg:33, guests:136, reviews:28,   payroll:7954.12 },
-  { label:"Oct 15-18",   stripe:4867.03,  toast:12613.00, total:17480.03, tips:3125.52, tipPct:24.78, gratuity:774.90,  fh_plus1:8,    toast_plus1:6,    ft:119, rg:24, guests:143, reviews:29,   payroll:8575.92 },
-  { label:"Oct 22-25",   stripe:2829.85,  toast:12901.78, total:15731.63, tips:4093.81, tipPct:31.73, gratuity:555.66,  fh_plus1:5,    toast_plus1:2,    ft:119, rg:25, guests:144, reviews:28,   payroll:9564.76 },
-  { label:"Oct 29-Nov1", stripe:3179.61,  toast:12019.59, total:15199.20, tips:3623.09, tipPct:30.14, gratuity:495.00,  fh_plus1:6,    toast_plus1:4,    ft:91,  rg:35, guests:126, reviews:33,   payroll:8355.72 },
-  { label:"Nov 5-8",     stripe:3536.98, toast:12557.50, total:16094.48, tips:1885.10, tipPct:15.01, gratuity:0,    fh_plus1:9,    toast_plus1:5,    ft:107, rg:18, guests:125, reviews:26, payroll:7808.00 },
-  { label:"Nov 12-15",   stripe:386,     toast:16308,   total:16694,   tips:1602.03, tipPct:9.82,  gratuity:488.70, fh_plus1:10,   toast_plus1:5,    ft:126, rg:34, guests:160, reviews:24, payroll:8737.82 }
+  { label:"Apr 13-19",  stripe:3161.37, toast:8181.21,  total:11342.58, tips:1507.01, tipPct:18.42, gratuity:510.84,  fh_plus1:null, toast_plus1:null, ft:61,  rg:29, guests:90,  reviews:7,  payroll:6874.74 },
+  { label:"Apr 20-26",  stripe:3566.54, toast:11323.35, total:14889.89, tips:1562.30, tipPct:13.80, gratuity:505.26,  fh_plus1:null, toast_plus1:null, ft:111, rg:32, guests:143, reviews:21, payroll:7326.92 },
+  { label:"Apr 30-May3",stripe:3394.62, toast:8355.00,  total:11749.62, tips:1157.05, tipPct:13.85, gratuity:93.60,   fh_plus1:null, toast_plus1:null, ft:65,  rg:28, guests:93,  reviews:14, payroll:7465.05 },
+  { label:"May 7-10",   stripe:1457.68, toast:18096.50, total:19554.18, tips:2164.05, tipPct:11.96, gratuity:278.10,  fh_plus1:null, toast_plus1:null, ft:105, rg:70, guests:175, reviews:15, payroll:8837.07 },
+  { label:"May 14-17",  stripe:4060.91, toast:10002.74, total:14063.65, tips:1323.00, tipPct:13.23, gratuity:127.80,  fh_plus1:null, toast_plus1:null, ft:86,  rg:31, guests:117, reviews:17, payroll:8679.50 },
+  { label:"May 21-24",  stripe:3401.87, toast:10915.83, total:14317.70, tips:1600.51, tipPct:14.66, gratuity:389.70,  fh_plus1:null, toast_plus1:null, ft:82,  rg:47, guests:129, reviews:41, payroll:8376.37 },
+  { label:"May 28-31",  stripe:3474.34, toast:14149.51, total:17623.85, tips:1321.84, tipPct:9.34,  gratuity:826.20,  fh_plus1:null, toast_plus1:null, ft:124, rg:34, guests:158, reviews:29, payroll:9724.42 },
+  { label:"Jun 4-7",    stripe:4774.04, toast:14251.93, total:19025.97, tips:1704.64, tipPct:11.96, gratuity:0,       fh_plus1:null, toast_plus1:null, ft:128, rg:40, guests:168, reviews:25, payroll:8715.45 },
+  { label:"Jun 11-14",  stripe:3948.05, toast:9376.99,  total:13325.04, tips:1539.33, tipPct:16.42, gratuity:0,       fh_plus1:null, toast_plus1:null, ft:95,  rg:19, guests:114, reviews:24, payroll:6608.00 },
+  { label:"Jun 18-21",  stripe:4556.74, toast:18103.45, total:22660.19, tips:2037.49, tipPct:11.25, gratuity:1316.52, fh_plus1:null, toast_plus1:null, ft:154, rg:42, guests:196, reviews:28, payroll:9667.00 },
+  { label:"Jun 25-28",  stripe:3158.72, toast:11962.00, total:15120.72, tips:1954.45, tipPct:16.34, gratuity:295.20,  fh_plus1:null, toast_plus1:null, ft:116, rg:35, guests:151, reviews:27, payroll:8487.31 },
+  { label:"Jul 2-5",    stripe:4958.13, toast:13282.96, total:18241.09, tips:1046.52, tipPct:7.88,  gratuity:498.60,  fh_plus1:null, toast_plus1:null, ft:125, rg:34, guests:159, reviews:30, payroll:9071.14 },
+  { label:"Jul 9-12",   stripe:3517.32, toast:13352.00, total:16869.32, tips:1894.29, tipPct:14.19, gratuity:806.94,  fh_plus1:null, toast_plus1:null, ft:114, rg:54, guests:168, reviews:null,payroll:8061.30 },
+  { label:"Jul 16-19",  stripe:2680.23, toast:14424.12, total:17104.35, tips:1478.45, tipPct:10.25, gratuity:924.66,  fh_plus1:null, toast_plus1:null, ft:142, rg:20, guests:162, reviews:null,payroll:8818.84 },
+  { label:"Jul 23-26",  stripe:3595.99, toast:13122.92, total:16718.91, tips:1903.69, tipPct:14.51, gratuity:118.80,  fh_plus1:null, toast_plus1:null, ft:112, rg:41, guests:153, reviews:27, payroll:8818.06 },
+  { label:"Jul 30-Aug2",stripe:3060.82, toast:11425.50, total:14486.32, tips:1582.95, tipPct:13.85, gratuity:50.40,   fh_plus1:null, toast_plus1:null, ft:84,  rg:37, guests:121, reviews:25, payroll:8975.06 },
+  { label:"Aug 6-9",    stripe:3007.00, toast:13761.82, total:16768.82, tips:1092.24, tipPct:7.94,  gratuity:603.00,  fh_plus1:null, toast_plus1:null, ft:94,  rg:38, guests:132, reviews:23, payroll:9366.09 },
+  { label:"Aug 13-16",  stripe:2546.00, toast:9316.00,  total:11862.00, tips:967.20,  tipPct:10.38, gratuity:247.50,  fh_plus1:null, toast_plus1:null, ft:60,  rg:28, guests:88,  reviews:18, payroll:7348.73 },
+  { label:"Aug 20-23",  stripe:3213.63, toast:11550.75, total:14764.38, tips:1596.79, tipPct:13.82, gratuity:0,       fh_plus1:null, toast_plus1:null, ft:100, rg:26, guests:126, reviews:36, payroll:7729.93 },
+  { label:"Aug 27-30",  stripe:3030.90, toast:10097.99, total:13128.89, tips:908.54,  tipPct:9.00,  gratuity:0,       fh_plus1:null, toast_plus1:null, ft:77,  rg:19, guests:96,  reviews:23, payroll:6179.67 },
+  { label:"Sep 3-6",    stripe:3875.66, toast:12014.76, total:15890.42, tips:1611.39, tipPct:13.41, gratuity:113.22,  fh_plus1:null, toast_plus1:null, ft:80,  rg:24, guests:104, reviews:22, payroll:7326.02 },
+  { label:"Sep 10-13",  stripe:3582.44, toast:9825.00,  total:13407.44, tips:1012.58, tipPct:10.31, gratuity:389.70,  fh_plus1:null, toast_plus1:null, ft:68,  rg:30, guests:98,  reviews:16, payroll:7102.06 },
+  { label:"Sep 17-20",  stripe:3625.77, toast:12312.45, total:15938.22, tips:1616.36, tipPct:13.13, gratuity:473.40,  fh_plus1:null, toast_plus1:null, ft:100, rg:32, guests:132, reviews:12, payroll:8160.94 },
+  { label:"Sep 24-27",  stripe:2873.72, toast:10782.50, total:13656.22, tips:1857.98, tipPct:17.23, gratuity:803.88,  fh_plus1:null, toast_plus1:null, ft:80,  rg:25, guests:105, reviews:51, payroll:6704.41 },
+  { label:"Oct 1-4",    stripe:2704.29, toast:14010.24, total:16714.53, tips:3443.60, tipPct:24.58, gratuity:416.70,  fh_plus1:6,    toast_plus1:5,    ft:79,  rg:49, guests:128, reviews:35, payroll:7834.15 },
+  { label:"Oct 8-11",   stripe:4539.73, toast:13422.97, total:17962.70, tips:3707.70, tipPct:27.62, gratuity:121.50,  fh_plus1:6,    toast_plus1:3,    ft:103, rg:33, guests:136, reviews:28, payroll:7954.12 },
+  { label:"Oct 15-18",  stripe:4867.03, toast:12613.00, total:17480.03, tips:3125.52, tipPct:24.78, gratuity:774.90,  fh_plus1:8,    toast_plus1:6,    ft:119, rg:24, guests:143, reviews:29, payroll:8575.92 },
+  { label:"Oct 22-25",  stripe:2829.85, toast:12901.78, total:15731.63, tips:4093.81, tipPct:31.73, gratuity:555.66,  fh_plus1:5,    toast_plus1:2,    ft:119, rg:25, guests:144, reviews:28, payroll:9564.76 },
+  { label:"Oct 29-Nov1",stripe:3179.61, toast:12019.59, total:15199.20, tips:3623.09, tipPct:30.14, gratuity:495,     fh_plus1:6,    toast_plus1:4,    ft:91,  rg:35, guests:126, reviews:33, payroll:8355.72 },
+  { label:"Nov 5-8",    stripe:3536.98, toast:12557.50, total:16094.48, tips:1885.10, tipPct:15.01, gratuity:0,       fh_plus1:9,    toast_plus1:5,    ft:107, rg:18, guests:125, reviews:26, payroll:7808.00 },
+  { label:"Nov 12-15",  stripe:386,     toast:16308,    total:16694,    tips:1602.03, tipPct:9.82,  gratuity:488.70,  fh_plus1:10,   toast_plus1:5,    ft:126, rg:34, guests:160, reviews:24, payroll:8737.82 },
+  { label:"Nov 19-22",  stripe:356.45,  toast:14723,    total:15079.45, tips:1209.79, tipPct:8.22,  gratuity:1031.94, fh_plus1:4,    toast_plus1:4,    ft:142, rg:28, guests:160, reviews:27, payroll:8134.87 }
 ];
-
-// Consistent accent colors — no target logic
-var PINK   = 'rgba(255,29,142,0.75)';
-var TEAL   = 'rgba(0,169,181,0.75)';
-var PURPLE = 'rgba(124,92,191,0.75)';
-var GOLD   = 'rgba(244,185,66,0.75)';
-var SKY    = 'rgba(78,179,211,0.75)';
 
 function fmt(n) {
   if (n === null || n === undefined) return '—';
-  return '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-}
-function fmtK(n) {
-  if (n === null || n === undefined) return '—';
-  if (n >= 1000) return '$' + (n/1000).toFixed(1) + 'k';
-  return '$' + n.toFixed(0);
+  return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
 }
 function fmtN(n) { if (n === null || n === undefined) return '—'; return n.toLocaleString(); }
 function fmtPct(n) { if (n === null || n === undefined) return '—'; return n.toFixed(1) + '%'; }
 
-function kpiCard(label, value, sub, accentColor) {
-  return '<div class="kpi">' +
-    '<div class="kpi-label">' + label + '</div>' +
-    '<div class="kpi-value" style="color:' + accentColor + '">' + value + '</div>' +
-    (sub ? '<div class="kpi-sub">' + sub + '</div>' : '') +
-    '<div class="kpi-accent" style="background:' + accentColor + '"></div>' +
-    '</div>';
+function kpiCard(label, val, sub, color) {
+  return '<div class="kpi"><div class="kpi-label">' + label + '</div>' +
+    '<div class="kpi-value" style="color:' + color + '">' + val + '</div>' +
+    (sub ? '<div class="kpi-sub">' + sub + '</div>' : '') + '</div>';
 }
-function ratioCard(label, value, sub, accentColor) {
-  return '<div class="ratio-card">' +
-    '<div class="ratio-label">' + label + '</div>' +
-    '<div class="ratio-value" style="color:' + accentColor + '">' + value + '</div>' +
-    (sub ? '<div class="ratio-sub">' + sub + '</div>' : '') +
-    '</div>';
+function ratioCard(label, displayVal, sub, color) {
+  return '<div class="ratio-card"><div class="ratio-label">' + label + '</div>' +
+    '<div class="ratio-value" style="color:' + color + '">' + displayVal + '</div>' +
+    '<div class="ratio-sub">' + sub + '</div></div>';
 }
-
 function splitCard(name, aVal, bVal, aColor, bColor, aLabel, bLabel) {
   if (aVal === null && bVal === null) {
     return '<div class="promo-card"><div class="promo-name">' + name + '</div><div class="promo-val" style="color:var(--muted)">—</div></div>';
@@ -152,97 +118,87 @@ function splitCard(name, aVal, bVal, aColor, bColor, aLabel, bLabel) {
   var bD = (bVal === null || bVal === undefined) ? '—' : bVal;
   return '<div class="promo-card"><div class="promo-name">' + name + '</div>' +
     '<div class="split-pills">' +
-    '<div class="pill" style="background:' + aColor + '18"><div class="pill-label" style="color:' + aColor + '">' + aLabel + '</div><div class="pill-val" style="color:' + aColor + '">' + aD + '</div></div>' +
-    '<div class="pill" style="background:' + bColor + '18"><div class="pill-label" style="color:' + bColor + '">' + bLabel + '</div><div class="pill-val" style="color:' + bColor + '">' + bD + '</div></div>' +
+    '<div class="pill" style="background:' + aColor + '22"><div class="pill-label" style="color:' + aColor + '">' + aLabel + '</div><div class="pill-val" style="color:' + aColor + '">' + aD + '</div></div>' +
+    '<div class="pill" style="background:' + bColor + '22"><div class="pill-label" style="color:' + bColor + '">' + bLabel + '</div><div class="pill-val" style="color:' + bColor + '">' + bD + '</div></div>' +
     '</div></div>';
 }
 
 function renderWeek(idx) {
   var w = WEEKS[idx];
-  var payrollPct  = (w.payroll && w.total)     ? (w.payroll / w.total * 100)   : null;
-  var revPerGuest = (w.total && w.guests)      ? (w.total / w.guests)          : null;
-  var stripeShare = (w.stripe && w.total)      ? (w.stripe / w.total * 100)    : null;
-  var toastShare  = (w.toast && w.total)       ? (w.toast / w.total * 100)     : null;
-  var tipOfRev    = (w.tips && w.total)        ? (w.tips / w.total * 100)      : null;
   var stripeLabel = 'Stripe';
+  var payrollPct  = (w.payroll && w.total)  ? (w.payroll / w.total * 100) : null;
+  var tipOfRev    = (w.tips   && w.total)   ? (w.tips    / w.total * 100) : null;
+  var revPerGuest = (w.total  && w.guests)  ? (w.total   / w.guests)      : null;
+  var stripeShare = (w.stripe && w.total)   ? (w.stripe  / w.total * 100) : null;
+  var toastShare  = (w.toast  && w.total)   ? (w.toast   / w.total * 100) : null;
 
-  // ── KPIs ──
   var kpiHTML = '<div class="kpi-grid">';
-  kpiHTML += kpiCard('Total Revenue',   fmt(w.total),    'Toast + Stripe combined',                            'var(--pink)');
-  kpiHTML += kpiCard(stripeLabel,       fmt(w.stripe),   stripeShare ? fmtPct(stripeShare) + ' of total' : null, 'var(--teal)');
-  kpiHTML += kpiCard('Toast POS',       fmt(w.toast),    toastShare ? fmtPct(toastShare) + ' of total' : null,  'var(--sky)');
-  kpiHTML += kpiCard('Tips',            fmt(w.tips),     tipOfRev ? fmtPct(tipOfRev) + ' of revenue' : null,   'var(--gold)');
-  kpiHTML += kpiCard('Tip %',           w.tipPct !== null ? w.tipPct.toFixed(2) + '%' : '—', 'Guest tip rate on Toast', 'var(--gold)');
-  kpiHTML += kpiCard('Gratuity',        fmt(w.gratuity), w.gratuity > 0 ? 'Auto-grat collected' : 'No auto-grat this week', 'var(--purple)');
-  kpiHTML += kpiCard('Google Reviews',  fmtN(w.reviews), 'New reviews this week',                              'var(--pink)');
-  kpiHTML += kpiCard('Total Guests',    fmtN(w.guests),  'FT: ' + fmtN(w.ft) + '  ·  RG: ' + fmtN(w.rg),    'var(--teal)');
-  kpiHTML += kpiCard('Payroll',         fmt(w.payroll),  payrollPct ? fmtPct(payrollPct) + ' of revenue' : null, 'var(--sky)');
+  kpiHTML += kpiCard('Total Revenue',   fmt(w.total),                    'Toast + Stripe combined',                           'var(--pink)');
+  kpiHTML += kpiCard(stripeLabel,       fmt(w.stripe),                   stripeShare ? fmtPct(stripeShare) + ' of total' : null, 'var(--teal)');
+  kpiHTML += kpiCard('Toast POS',       fmt(w.toast),                    toastShare  ? fmtPct(toastShare)  + ' of total' : null, 'var(--sky)');
+  kpiHTML += kpiCard('Tips',            fmt(w.tips),                     tipOfRev    ? fmtPct(tipOfRev)    + ' of revenue' : null,'var(--gold)');
+  kpiHTML += kpiCard('Tip %',           w.tipPct.toFixed(2) + '%',       'Guest tip rate on Toast',                           'var(--gold)');
+  kpiHTML += kpiCard('Gratuity',        fmt(w.gratuity),                 w.gratuity > 0 ? 'Auto-grat collected' : 'No auto-grat this week', 'var(--purple)');
+  kpiHTML += kpiCard('Google Reviews',  fmtN(w.reviews),                 'New reviews this week',                             'var(--pink)');
+  kpiHTML += kpiCard('Total Guests',    fmtN(w.guests),                  'FT: ' + fmtN(w.ft) + '  ·  RG: ' + fmtN(w.rg),    'var(--teal)');
+  kpiHTML += kpiCard('Payroll',         fmt(w.payroll),                  payrollPct  ? fmtPct(payrollPct)  + ' of revenue' : null, 'var(--sky)');
   kpiHTML += '</div>';
 
-  // ── RATIOS ──
   var ratioHTML = '<div class="ratio-grid">';
-  if (revPerGuest !== null) ratioHTML += ratioCard('Revenue per Guest',    fmt(revPerGuest),   w.guests + ' guests · ' + fmt(w.total) + ' total',   'var(--pink)');
-  if (payrollPct !== null)  ratioHTML += ratioCard('Payroll % of Revenue', fmtPct(payrollPct), fmt(w.payroll) + ' payroll on ' + fmt(w.total),       'var(--sky)');
-  if (tipOfRev !== null)    ratioHTML += ratioCard('Tips % of Revenue',    fmtPct(tipOfRev),   fmt(w.tips) + ' tips on ' + fmt(w.total),             'var(--gold)');
-  if (stripeShare !== null) ratioHTML += ratioCard(stripeLabel + ' Share', fmtPct(stripeShare),fmt(w.stripe) + ' of ' + fmt(w.total),                'var(--teal)');
-  if (toastShare !== null)  ratioHTML += ratioCard('Toast Share',          fmtPct(toastShare), fmt(w.toast) + ' of ' + fmt(w.total),                 'var(--sky)');
-  if (w.guests && w.reviews !== null) {
-    var revConv = (w.reviews / w.guests * 100);
-    ratioHTML += ratioCard('Review Conversion', fmtPct(revConv), w.reviews + ' reviews from ' + w.guests + ' guests', 'var(--pink)');
-  }
+  if (revPerGuest !== null) ratioHTML += ratioCard('Revenue per Guest',      fmt(revPerGuest),    w.guests + ' guests this week',                    'var(--pink)');
+  if (payrollPct  !== null) ratioHTML += ratioCard('Payroll % of Revenue',   fmtPct(payrollPct), fmt(w.payroll) + ' payroll on ' + fmt(w.total),     'var(--sky)');
+  if (tipOfRev    !== null) ratioHTML += ratioCard('Tips % of Revenue',      fmtPct(tipOfRev),   fmt(w.tips)    + ' tips on ' + fmt(w.total),        'var(--gold)');
+  if (stripeShare !== null) ratioHTML += ratioCard('Stripe Share',           fmtPct(stripeShare),fmt(w.stripe)  + ' of ' + fmt(w.total),             'var(--teal)');
+  if (toastShare  !== null) ratioHTML += ratioCard('Toast Share',            fmtPct(toastShare), fmt(w.toast)   + ' of ' + fmt(w.total),             'var(--sky)');
+  var reviewConv = (w.reviews !== null && w.guests) ? (w.reviews / w.guests * 100) : null;
+  if (reviewConv  !== null) ratioHTML += ratioCard('Review Conversion',      fmtPct(reviewConv), fmtN(w.reviews) + ' reviews from ' + fmtN(w.guests) + ' guests', 'var(--purple)');
   ratioHTML += '</div>';
 
-  // ── PROMOTIONS ──
   var promoHTML = '<div class="promo-grid">';
-  promoHTML += splitCard('Plus 1 Upsells', w.fh_plus1, w.toast_plus1, '#FF1D8E', '#00A9B5', 'Booking', 'Toast');
-  // Golden tickets issued that week (from the check-in app: Settings > Golden tickets). Tracked from Nov 16, 2026.
-  promoHTML += '<div class="promo-card"><div class="promo-name">Golden Tickets Issued</div><div class="promo-val" style="color:' + (w.golden == null ? 'var(--muted)' : '#F4B942') + '">' + (w.golden == null ? '—' : w.golden) + '</div>' +
-    (w.golden == null ? '<div class="kpi-sub">Tracked from Nov 16</div>' : (w.guests ? '<div class="kpi-sub">' + fmtPct(w.golden / w.guests * 100) + ' of guests</div>' : '')) + '</div>';
+  promoHTML += splitCard('Plus 1', w.fh_plus1, w.toast_plus1, 'var(--pink)', 'var(--teal)', 'Booking', 'Toast');
   promoHTML += '</div>';
 
-  // ── CHARTS (all weeks) ──
-  var labels         = WEEKS.map(function(x){ return x.label; });
-  var totals         = WEEKS.map(function(x){ return x.total; });
-  var tips_arr       = WEEKS.map(function(x){ return x.tips; });
-  var reviews_arr    = WEEKS.map(function(x){ return x.reviews; });
-  var guests_arr     = WEEKS.map(function(x){ return x.guests; });
+  var labels = WEEKS.map(function(x){ return x.label; });
+  var totals = WEEKS.map(function(x){ return x.total; });
+  var tips_arr = WEEKS.map(function(x){ return x.tips; });
+  var reviews_arr = WEEKS.map(function(x){ return x.reviews; });
+  var guests_arr = WEEKS.map(function(x){ return x.guests; });
   var payrollPct_arr = WEEKS.map(function(x){ return (x.payroll&&x.total)?parseFloat((x.payroll/x.total*100).toFixed(1)):null; });
-  var golden_arr     = WEEKS.map(function(x){ return x.golden == null ? null : x.golden; });
-  var revPerG_arr    = WEEKS.map(function(x){ return (x.total&&x.guests)?parseFloat((x.total/x.guests).toFixed(2)):null; });
+  var revPerGuest_arr = WEEKS.map(function(x){ return (x.total&&x.guests)?parseFloat((x.total/x.guests).toFixed(2)):null; });
 
   var chartsHTML = '<div class="charts-grid">' +
-    '<div class="chart-card"><div class="chart-title">Total Revenue</div><div class="chart-subtitle">All weeks — Toast + Stripe</div><div class="chart-wrap"><canvas id="cRevenue"></canvas></div></div>' +
-    '<div class="chart-card"><div class="chart-title">Tips</div><div class="chart-subtitle">Total tips collected each week</div><div class="chart-wrap"><canvas id="cTips"></canvas></div></div>' +
-    '<div class="chart-card"><div class="chart-title">Total Guests</div><div class="chart-subtitle">FT + RG combined</div><div class="chart-wrap"><canvas id="cGuests"></canvas></div></div>' +
-    '<div class="chart-card"><div class="chart-title">Revenue per Guest</div><div class="chart-subtitle">Total revenue ÷ guests</div><div class="chart-wrap"><canvas id="cRevPerGuest"></canvas></div></div>' +
-    '<div class="chart-card"><div class="chart-title">Payroll % of Revenue</div><div class="chart-subtitle">Labor cost as a share of weekly revenue</div><div class="chart-wrap"><canvas id="cPayrollPct"></canvas></div></div>' +
-    '<div class="chart-card"><div class="chart-title">Google Reviews</div><div class="chart-subtitle">New reviews per week</div><div class="chart-wrap"><canvas id="cReviews"></canvas></div></div>' +
-    '<div class="chart-card"><div class="chart-title">Golden Tickets</div><div class="chart-subtitle">Issued per week (tracked from Nov 16)</div><div class="chart-wrap"><canvas id="cGolden"></canvas></div></div>' +
+    '<div class="chart-card"><h3>Total Revenue</h3><p class="chart-sub">All weeks — Toast + Stripe</p><div class="chart-wrap"><canvas id="cRevenue"></canvas></div></div>' +
+    '<div class="chart-card"><h3>Tips</h3><p class="chart-sub">All weeks</p><div class="chart-wrap"><canvas id="cTips"></canvas></div></div>' +
+    '<div class="chart-card"><h3>Total Guests</h3><p class="chart-sub">All weeks</p><div class="chart-wrap"><canvas id="cGuests"></canvas></div></div>' +
+    '<div class="chart-card"><h3>Revenue per Guest</h3><p class="chart-sub">All weeks</p><div class="chart-wrap"><canvas id="cRevPerGuest"></canvas></div></div>' +
+    '<div class="chart-card"><h3>Payroll %</h3><p class="chart-sub">All weeks — % of revenue</p><div class="chart-wrap"><canvas id="cPayrollPct"></canvas></div></div>' +
+    '<div class="chart-card"><h3>Google Reviews</h3><p class="chart-sub">All weeks</p><div class="chart-wrap"><canvas id="cReviews"></canvas></div></div>' +
     '</div>';
 
   document.getElementById('main').innerHTML =
-    '<div class="section-label">Revenue & KPIs</div>' + kpiHTML +
-    '<div class="section-label">Efficiency Ratios</div>' + ratioHTML +
-    '<div class="section-label">Promotions</div>' + promoHTML +
-    '<div class="section-label">Trends — All Weeks</div>' + chartsHTML;
+    '<div class="section-title">Revenue & KPIs</div>' + kpiHTML +
+    '<div class="section-title">Efficiency Ratios</div>' + ratioHTML +
+    '<div class="section-title">Plus 1 Split</div>' + promoHTML +
+    '<div class="section-title">Trends</div>' + chartsHTML;
 
-  // Chart defaults
-  var xScale = { ticks:{ color:'#555', font:{ size:9 }, maxRotation:45 }, grid:{ color:'#1e1e1e' } };
-  var yScale = { ticks:{ color:'#555' }, grid:{ color:'#1e1e1e' } };
-  var yPct   = { ticks:{ color:'#555', callback:function(v){ return v+'%'; } }, grid:{ color:'#1e1e1e' } };
-  var yDollar= { ticks:{ color:'#555', callback:function(v){ return '$'+v; } }, grid:{ color:'#1e1e1e' } };
-  var base   = { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ x:xScale, y:yScale } };
+  var baseOpts = { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ x:{ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}}, y:{ticks:{color:'#888'},grid:{color:'#222'}} } };
+  var pctOpts  = { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ x:{ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}}, y:{ticks:{color:'#888',callback:function(v){return v+'%';}},grid:{color:'#222'}} } };
+  var dollarOpts = { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ x:{ticks:{color:'#888',font:{size:9}},grid:{color:'#222'}}, y:{ticks:{color:'#888',callback:function(v){return '$'+v;}},grid:{color:'#222'}} } };
 
-  new Chart(document.getElementById('cRevenue'),    { type:'bar', data:{ labels:labels, datasets:[{ data:totals,         backgroundColor:PINK,   borderRadius:3, borderSkipped:false }]}, options:Object.assign({},base,{ scales:{ x:xScale, y:yDollar } }) });
-  new Chart(document.getElementById('cTips'),       { type:'bar', data:{ labels:labels, datasets:[{ data:tips_arr,       backgroundColor:GOLD,   borderRadius:3, borderSkipped:false }]}, options:Object.assign({},base,{ scales:{ x:xScale, y:yDollar } }) });
-  new Chart(document.getElementById('cGuests'),     { type:'bar', data:{ labels:labels, datasets:[{ data:guests_arr,     backgroundColor:TEAL,   borderRadius:3, borderSkipped:false }]}, options:Object.assign({},base,{ scales:{ x:xScale, y:yScale } }) });
-  new Chart(document.getElementById('cRevPerGuest'),{ type:'bar', data:{ labels:labels, datasets:[{ data:revPerG_arr,    backgroundColor:SKY,    borderRadius:3, borderSkipped:false }]}, options:Object.assign({},base,{ scales:{ x:xScale, y:yDollar } }) });
-  new Chart(document.getElementById('cPayrollPct'), { type:'bar', data:{ labels:labels, datasets:[{ data:payrollPct_arr, backgroundColor:PURPLE, borderRadius:3, borderSkipped:false }]}, options:Object.assign({},base,{ scales:{ x:xScale, y:yPct   } }) });
-  new Chart(document.getElementById('cReviews'),    { type:'bar', data:{ labels:labels, datasets:[{ data:reviews_arr,   backgroundColor:PINK,   borderRadius:3, borderSkipped:false }]}, options:Object.assign({},base,{ scales:{ x:xScale, y:yScale  } }) });
-  new Chart(document.getElementById('cGolden'),    { type:'bar', data:{ labels:labels, datasets:[{ data:golden_arr,    backgroundColor:GOLD,   borderRadius:3, borderSkipped:false }]}, options:Object.assign({},base,{ scales:{ x:xScale, y:yScale  } }) });
+  var pink70   = 'rgba(255,29,142,.7)';
+  var gold70   = 'rgba(244,185,66,.7)';
+  var teal70   = 'rgba(0,169,181,.7)';
+  var sky70    = 'rgba(78,179,211,.7)';
+  var purple70 = 'rgba(124,92,191,.7)';
+
+  new Chart(document.getElementById('cRevenue'),     { type:'bar', data:{ labels:labels, datasets:[{ data:totals,          backgroundColor:pink70,   borderRadius:4 }]}, options:baseOpts   });
+  new Chart(document.getElementById('cTips'),        { type:'bar', data:{ labels:labels, datasets:[{ data:tips_arr,        backgroundColor:gold70,   borderRadius:4 }]}, options:baseOpts   });
+  new Chart(document.getElementById('cGuests'),      { type:'bar', data:{ labels:labels, datasets:[{ data:guests_arr,      backgroundColor:teal70,   borderRadius:4 }]}, options:baseOpts   });
+  new Chart(document.getElementById('cRevPerGuest'), { type:'bar', data:{ labels:labels, datasets:[{ data:revPerGuest_arr, backgroundColor:sky70,    borderRadius:4 }]}, options:dollarOpts });
+  new Chart(document.getElementById('cPayrollPct'),  { type:'bar', data:{ labels:labels, datasets:[{ data:payrollPct_arr,  backgroundColor:purple70, borderRadius:4 }]}, options:pctOpts    });
+  new Chart(document.getElementById('cReviews'),     { type:'bar', data:{ labels:labels, datasets:[{ data:reviews_arr,     backgroundColor:pink70,   borderRadius:4 }]}, options:baseOpts   });
 }
 
-// Build tabs
 var tabs = document.getElementById('tabs');
 WEEKS.forEach(function(w, i) {
   var btn = document.createElement('button');
